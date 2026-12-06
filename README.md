@@ -21,25 +21,25 @@
 ### 目录结构
 
 ```
-├── SKILL.md                         # 技能路由文件（含快速参考）
+├── SKILL.md                         # 技能入口与工作流路由
+├── scripts/
+│   └── lookup.py                    # 全量词典查询与 Pastalie 拆解脚本（零依赖）
 ├── references/
-│   ├── grammar-standard.md          # 标准语法：想音、句法、被动、否定、所有格
+│   ├── grammar-standard.md          # 标准语法：想音、句法、代词、数词、被动、否定、所有格
 │   ├── grammar-pastalie.md          # 新约帕斯塔利埃语法：感音动词、库句点、想母音
 │   ├── grammar-advanced.md          # 高级语法：Binasphere、契约咒文、律史前月读、Ar Ciela
-│   ├── lexicon.md                   # 核心高频词表（~320词）
+│   ├── lexicon.md                   # 核心高频词表（~250词）
 │   ├── lexicon-full.json            # 全量词典数据库（1,335条）
 │   ├── examples.md                  # 70+标注例句（含逐词注释）
 │   ├── culture.md                   # 方言、歌曲类型、服务器、文字系统、历史
-│   ├── wiki-hymmnos-lang-zh.txt     # 歌颂之丘wiki中文语法原文
-│   ├── wiki-pastalie-grammar-zh.txt # 歌颂之丘wiki Pastalie语法原文
-│   └── wiki-unofficial-vocab-zh.txt # 歌颂之丘wiki非官方词汇原文
+│   └── wiki-unofficial-vocab-zh.txt # 歌颂之丘wiki非官方词汇原文（罕见歌词检索兜底）
 └── evals/
     └── evals.json                   # 技能评估测试用例
 ```
 
 ### 词汇覆盖
 
-`references/lexicon-full.json` 收录 **1,335 条**词条，`references/lexicon.md` 精选其中 ~320 条核心高频词。
+`references/lexicon-full.json` 收录 **1,335 条**词条（通过 `scripts/lookup.py` 按词形、Pastalie 变位或中英日释义检索），`references/lexicon.md` 精选其中 ~250 条核心高频词。
 
 | 方言 | 词条数 |
 |------|--------|
@@ -127,7 +127,7 @@ npx skills add Liushenwuzhu-Alpaca/hymmnos-skill
 
 ### Vocabulary Coverage
 
-**1,335 entries** in `references/lexicon-full.json` (~320 of them curated as core vocabulary in `references/lexicon.md`), sourced from EXA_PICO Wiki and Hymmnoserver (official) plus 歌颂之丘 wiki (unofficial, including words attested only in songs).
+**1,335 entries** in `references/lexicon-full.json` (queried via `scripts/lookup.py` with trilingual reverse lookup and Pastalie decoding; ~250 curated core entries in `references/lexicon.md`), sourced from EXA_PICO Wiki and Hymmnoserver (official) plus 歌颂之丘 wiki (unofficial, including words attested only in songs).
 
 | Dialect | Entries |
 |---------|---------|
@@ -181,7 +181,7 @@ npx skills add Liushenwuzhu-Alpaca/hymmnos-skill
 
 ### 語彙規模
 
-`references/lexicon-full.json` に **1,335語**を収録（うち約320語を `references/lexicon.md` に中核語彙として抜粋）。出典は EXA_PICO Wiki・Hymmnoserver（公式）と歌頌之丘wiki（非公式、歌詞にのみ見られる語を含む）。
+`references/lexicon-full.json` に **1,335語**を収録（`scripts/lookup.py` で語形・パスタリエ活用・日英中逆引き検索が可能。うち約250語を `references/lexicon.md` に中核語彙として抜粋）。出典は EXA_PICO Wiki・Hymmnoserver（公式）と歌頌之丘wiki（非公式、歌詞にのみ見られる語を含む）。
 
 音律別内訳：中央正純律853、新約パスタリエ224、クルトシエール108、古メタファルス87、クラスター15、アルファ14、未分類34。初版506語から3ラウンドの子エージェント交叉検証を経て1,335語に拡充。
 

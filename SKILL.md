@@ -1,125 +1,82 @@
 ---
 name: hymmnos
-description: Use, understand, translate, and compose text in the Hymmnos language (Hymnos / tower language) from the Ar tonelico game series. Covers Standard Hymmnos (Central Standard Note) and Neopact Pastalie grammar, the complete lexicon with 800+ words, emotion sounds, emotion verbs, Binasphere Chorus encoding/decoding, pact spell lines, Ar Ciela, Carmena Foreluna, the writing system, and song types. Use this skill whenever the user mentions Hymmnos, Hymnos, tower language (塔语), emotion sounds (想音), emotion verbs (感音動詞), Binasphere Chorus (班氏吟唱), Ar tonelico song lyrics, EXEC_ or METHOD_ songs, or wants to translate, compose, analyze, or learn this constructed language. Also trigger when the user asks about Ar tonelico language, Ar ciela, Carmena Foreluna, Reyvateil language, or any phrase containing "Was yea ra" or similar Hymmnos emotion-sound patterns.
+description: Translate, compose, analyze, and look up vocabulary in Hymmnos (ヒュムノス語 / 塔语 / 休姆诺斯), the emotion-encoded constructed language from Ar tonelico (魔塔大陆 / アルトネリコ). Use whenever the user mentions Hymmnos, Hymnos, Reyvateil or Song Magic (诗魔法) lyrics, EXEC_ or METHOD_ songs, emotion sounds (想音, e.g. "Was yea ra"), Pastalie emotion verbs/vowels (感音動詞 / 想母音), Binasphere Chorus (班氏吟唱), pact spell lines, Ar Ciela, Carmena Foreluna, or asks to translate, compose, decode, or learn this language.
 ---
 
 # Hymmnos Language
 
-Hymmnos (ヒュムノス語) is a constructed language of emotion created by Akira Tsuchiya for the Ar tonelico video game series. Unlike natural languages that convey emotion through intonation, Hymmnos encodes emotion directly in its grammar and vocabulary, making it uniquely suited for expressing feelings and controlling Towers through Song Magic.
+Hymmnos (ヒュムノス語) encodes speaker emotion directly into grammar and morphology rather than tone of voice. Because the emotional layer frames every clause, always identify the sentence type and decode its emotional encoding before translating or composing.
 
-This skill enables translation, composition, grammar analysis, and vocabulary lookup for all forms of Hymmnos.
+## Route by Sentence Type
 
-## When to Use
+Identify which sentence type applies, then read only the matching grammar reference:
 
-- Translate Hymmnos text to English/Chinese, or compose Hymmnos from English/Chinese
-- Look up any Hymmnos word (pronunciation, meaning, word class, dialect)
-- Analyze the grammar structure of Hymmnos sentences or song lyrics
-- Encode or decode Binasphere Chorus (interleaved dual-line songs)
-- Understand emotion sounds, emotion verbs, and their emotional encoding
-- Research Hymmnos dialects, the writing system, song types, or lore
+1. **Emotion Sound sentence (想音句)** — Standard Hymmnos (`EXEC_` songs), starting with a 3-word emotion prefix (`[intensity] [emotion] [desirability]`, e.g., `Was yea ra chs hymmnos mea`). Read [references/grammar-standard.md](references/grammar-standard.md).
+2. **Emotion Verb sentence (感音句)** — Neopact Pastalie (`METHOD_` songs), embedding uppercase emotion vowels into dotted verb templates and terminating with `/.`, `!`, or `?` (e.g., `hEmmErYE/.`). Read [references/grammar-pastalie.md](references/grammar-pastalie.md).
+3. **Binasphere Chorus (班氏吟唱句)** — Two lyric lines interleaved by a binary mask (`=>`, `EXEC hymme 2x1/0>>`). Read [references/grammar-advanced.md](references/grammar-advanced.md).
+4. **Emotionless sentence** — Standard SVO clause without an Emotion Sound (narrative passages; not processed by Towers). Read [references/grammar-standard.md](references/grammar-standard.md) for pronouns, particles, negation, and passive rules.
 
-## Sentence Types
+For pact spell lines, Hymmnos Binary, Carmena Foreluna, or Ar Ciela, read [references/grammar-advanced.md](references/grammar-advanced.md). For dialects, song title tags, writing system, servers, or lore, read [references/culture.md](references/culture.md).
 
-Hymmnos has four sentence types. Identify which one applies before proceeding:
+## Vocabulary Lookup
 
-1. **Emotion Sound sentence** (想音句) — Standard Hymmnos with a 3-word emotion prefix (e.g., "Was yea ra chs hymmnos mea"). ~80% of all Hymmnos text. Used in EXEC_ songs. Read [references/grammar-standard.md](references/grammar-standard.md).
+Use `scripts/lookup.py` as the primary lookup path across the full 1,335-entry lexicon (`references/lexicon-full.json`). Running the script keeps the 408 KB JSON out of context and returns `meaning_en`, `meaning_cn`, `meaning_ja`, pronunciation, word class, and dialect in one step.
 
-2. **Emotion Verb sentence** (感音句) — Neopact Pastalie with bank-period verbs (e.g., "hEmmErYE/."). Compact encoding where a single word can be a complete sentence. Used in METHOD_ songs. Read [references/grammar-pastalie.md](references/grammar-pastalie.md).
+- **Batch word lookup** (pass all tokens of a sentence at once; automatically decodes Pastalie emotion vowels, `-eh`/`-aye`/`-za` suffixes, `x.`, and noun prefixes like `Agasar_chroche`):
+  ```bash
+  python3 scripts/lookup.py Was yea ra chs hymmnos mea hEmmErYE/. xE
+  ```
+- **Reverse lookup** from English, Chinese, or Japanese (filter with `--lang en|cn|ja`, `--dialect`, `--class`, `--limit`):
+  ```bash
+  python3 scripts/lookup.py -m sing --dialect Pastalie
+  python3 scripts/lookup.py -m 孤独 --lang cn
+  python3 scripts/lookup.py -m 歌う --lang ja
+  ```
+- Quote shell metacharacters when querying symbol entries such as `'/.'`, `'<-x'`, or `'Xc='`.
+- Browse [references/lexicon.md](references/lexicon.md) when you want a categorized overview of core high-frequency words and Pastalie templates (English glosses; use `scripts/lookup.py` for full trilingual meanings and pronunciation).
+- If a rare song-lyric token returns `NOT_FOUND`, search [references/wiki-unofficial-vocab-zh.txt](references/wiki-unofficial-vocab-zh.txt) with `grep`/`rg` rather than reading the whole file.
 
-3. **Binasphere Chorus** (班氏吟唱句) — Two lyric lines interleaved into one, decoded via a binary formula. Marked by "=>" and "EXEC hymme 2x1/0>>". Read [references/grammar-advanced.md](references/grammar-advanced.md).
+## Workflows
 
-4. **Emotionless sentence** — No emotion sound; standard SVO structure. Not processed by Towers (no Song Magic). Common in narrative passages.
+### Translating Hymmnos (to EN / ZH / JA)
 
-## How to Translate or Compose
+1. Classify the sentence type and read its grammar reference.
+2. Batch-lookup all tokens with `scripts/lookup.py` so every gloss, word class, and Pastalie template is verified.
+3. Parse the emotion layer first (3-word Emotion Sound in Standard, or Emotion Vowels and `x.` in Pastalie) — this fixes speaker perspective and mood.
+4. Analyze syntax against the grammar reference: self-type vs. non-self-type (`rre`), negation scope (`na`/`zz`), passive (`re`/`-eh`), possession, and particles.
+5. Render into the target language using `meaning_en`, `meaning_cn`, or `meaning_ja` directly from `scripts/lookup.py`. Because Hymmnos idioms and phonetics are Japanese-rooted, cross-check `meaning_ja` when polishing Chinese or Japanese lyric translations.
+6. Apply cross-linguistic nuance: Hymmnos has no grammatical tense or plural markers (infer from context), and the overused default desirability word `ra` is usually absorbed into natural phrasing rather than translated literally. Consult [references/examples.md](references/examples.md) when translating full song passages.
 
-### Translating Hymmnos to English/Chinese/Japanese
+### Composing Hymmnos (from EN / ZH / JA)
 
-1. Identify the sentence type (see above)
-2. Parse the emotion encoding first (emotion sounds or emotion vowels) — this sets the emotional context for the entire sentence
-3. Look up each word in [references/lexicon.md](references/lexicon.md) (core vocabulary). For words not found there, read [references/lexicon-full.json](references/lexicon-full.json) for the complete 800+ entry index, or search the raw wiki source files in references/wiki-*.txt
-4. Determine the sentence structure (self-type vs. non-self-type)
-5. Translate the core meaning, then layer in the emotional nuance
-6. Handle special constructs: rre (subject), na/zz (negation), re/eh (passive), oz (possession)
-7. For Japanese translation, use the Japanese meanings (meaning_jp field) in the lexicon directly — Hymmnos pronunciation is based on Japanese katakana, so the Japanese meanings are the most natural bridge. Emotion sounds can be rendered with their Japanese glosses (e.g., Was yea ra → とても嬉しく、このまま続けたい). The 歌颂之丘 wiki source files in references/wiki-*.txt contain native Chinese translations that can also serve as a bridge to Japanese.
+1. Choose the dialect — Standard (`EXEC_` style) or Pastalie (`METHOD_` style) — and read its grammar reference.
+2. Design the emotional frame first: select a 3-word Emotion Sound (Standard) or target emotion vowels for template bank slots (Pastalie).
+3. Reverse-lookup candidate verbs, nouns, adjectives, and particles with `scripts/lookup.py -m <concept>` (use `--dialect` when keeping a passage dialect-consistent).
+4. Assemble the clause strictly per the loaded grammar rules (word order, subject `rre` or subject-form pronouns, negation placement, Pastalie slot priority and terminator `/.`, `!`, or `?`).
+5. Back-verify every composed token with `scripts/lookup.py` to confirm real attested words and exact Pastalie template skeletons.
 
-### Composing Hymmnos from English/Chinese/Japanese
+## Output & Completion Criteria
 
-1. Choose the dialect: Standard (most common, EXEC_ songs) or Pastalie (compact, METHOD_ songs)
-2. Select the emotion: for Standard, pick 3 words (intensity + type + desirability); for Pastalie, pick emotion vowels for the verb's bank periods
-3. Find the verb in the lexicon
-4. Find the object(s) in the lexicon
-5. Assemble the sentence following the correct structure for the chosen dialect
-6. Add particles, conjunctions, or modifiers as needed
+Finish a translation, composition, or grammar-analysis response only when every check below holds:
 
-## Key Reference Files
+- **Zero unverified vocabulary**: every non-trivial Hymmnos word and Pastalie template has been verified via `scripts/lookup.py` or [references/lexicon.md](references/lexicon.md). When a concept has no attested Hymmnos word, state the gap explicitly and explain any workaround instead of coining words.
+- **Emotion explicitly decoded**: Emotion Sound components or Pastalie bank-slot vowels (and `x.` for non-first-person clauses) are broken down before the final rendering.
+- **Consistent response structure** (adapt headings to the user's language):
+  1. **Hymmnos text** (original or composed)
+  2. **Emotion encoding** (Emotion Sound triad or Pastalie template + vowels)
+  3. **Word-by-word gloss** (token, class/dialect, meaning, grammatical role)
+  4. **Natural translation** (incorporating emotional nuance)
 
-Load these as needed — do not read them all at once:
+## Reference Map
 
-| File | Contents | When to read |
-|------|----------|--------------|
-| [references/grammar-standard.md](references/grammar-standard.md) | Emotion sounds, sentence structure, pronouns, passive, negation, possession, particles, persistent ES, numbers | Translating or composing Standard Hymmnos |
-| [references/grammar-pastalie.md](references/grammar-pastalie.md) | Emotion verbs, bank periods, emotion vowels, noun prefixes, functions, quotation, passive, desire, nominalization | Translating or composing Pastalie Hymmnos |
-| [references/grammar-advanced.md](references/grammar-advanced.md) | Binasphere Chorus encoding/decoding, pact spell lines, special characters, Carmena Foreluna, Ar Ciela | Working with Binasphere, pact lines, or ancient forms |
-| [references/lexicon.md](references/lexicon.md) | Core high-frequency vocabulary with pronunciation, meanings (JP+EN), word class, dialect | Looking up common Hymmnos words |
-| [references/lexicon-full.json](references/lexicon-full.json) | Metadata index for the complete 800+ word lexicon and 300+ unofficial words | Looking up rare words not in the core lexicon |
-| [references/wiki-unofficial-vocab-zh.txt](references/wiki-unofficial-vocab-zh.txt) | Raw 300+ unofficial vocabulary from 歌颂之丘 wiki (Chinese, with Japanese prototypes and song sources) | Finding words from songs not in official Hymmnoserver |
-| [references/examples.md](references/examples.md) | 45+ annotated example sentences from real songs with word-by-word glosses | Learning from real examples or verifying translations |
-| [references/culture.md](references/culture.md) | Dialects, song types, servers, writing system, Hymmnos lore | Researching background context |
+Read only the file matching your active branch:
 
-## Quick Reference
-
-### Emotion Sound Structure (Standard)
-
-`[intensity] [emotion type] [desirability]` — always first-person ("I")
-
-- Intensity: Rrha (trance) > Was (very) > Wee (fairly) > Fou (a little) > Ma (calm) > Nn (apathetic)
-- Emotion: yea (happy), ki (focused), num (nothing), guwo (angry), jyel (lonely), granme (protective), touwaka (hopeful), zweie (determined), au (sad), paks (excited), quel (desperate), i (impatient), wol (fervent), apea (blissful), yant (fearful), waa (happy, Metafalss)
-- Desirability: ra (continue, default) > erra (forever) > ga (stop) > wa (accept) > gaya (never again) > gagis (indifferent)
-
-### Emotion Vowel Structure (Pastalie)
-
-Fill bank periods in emotion verbs with uppercase vowels:
-
-- Level 1 (self): A (power), I (pain), U (sadness), E (joy), O (rage), N (calm)
-- Level 2 (you): YA, YI, YU, YE, YO, YN
-- Level 3 (world): LYA, LYI, LYU, LYE, LYO, LYN
-
-### Pronouns
-
-| Who | Object | Subject |
-|-----|--------|---------|
-| I/me | mea | mea |
-| we/us | mean | merra |
-| you (sg) | yor | yorr |
-| you (pl) | yora | yorra |
-| he | hes | herr |
-| they (m) | hers | herra |
-| she | has | harr |
-| they (f) | hars | harra |
-
-### Common Verbs
-
-chs (become), sonwe (sing), hymme (sing/play/resonate), hyma (listen), pagle (speak), paul (feel), irs (exist), vit (see), knawa (know), fogabe (forgive), melenas (love), granme (protect), crushue (craft/weave), cexm (come), bexm (time comes), rete (forget), haf (have), echrra (resonate), parge (cut away), ks (soothe/influence)
-
-### Negation and Passive
-
-- Standard negation: `na` before the negated element (position controls scope)
-- Pastalie negation: `zz` before the verb or noun
-- Standard passive: `re` before verb; agent with `art` (by)
-- Pastalie passive: `-eh` suffix on emotion verb
-
-### Sentence End Markers (Pastalie)
-
-- `/.` = sentence end + invoke (execute as Song Magic)
-- `!` = sentence end without invoking
-- `?` = question end without invoking
-
-## Translation Tips
-
-- Emotion sounds are often omitted in translation since English/Chinese/Japanese express emotion through word choice
-- The "ra" desirability word is near-meaningless due to overuse — usually safe to ignore
-- No tenses exist in Hymmnos; time is implied by context or words like "ides" (past), "im" (now), "futare" (future)
-- When translating songs, read [references/examples.md](references/examples.md) for patterns from real Hymmnos lyrics
-- For Chinese translations, the Japanese meanings in the lexicon serve as a bridge since Hymmnos phonetics are Japanese-based
-- For Japanese translations, use the meaning_jp field in [references/lexicon-full.json](references/lexicon-full.json) directly — it contains the original Japanese glosses from the Hymmnoserver and EXA_PICO Wiki. Emotion sounds map naturally to Japanese emotional expressions (Was yea ra → とても嬉しく、このままでいたい; Rrha guwo ga → 怒りに我を忘れて、早く終わらせたい)
-- When composing from Japanese, Japanese verbs can be mapped to Hymmnos verbs via the lexicon's meaning_jp field (e.g., なる→chs, 歌う→sonwe/hymme, 聞く→hyma, 滅ぼす→nuboisu/ruinie)
+| File | Contents | When to use |
+|------|----------|-------------|
+| [scripts/lookup.py](scripts/lookup.py) | CLI search over all 1,335 lexicon entries (`meaning_en`, `meaning_cn`, `meaning_ja`, `pron`, Pastalie decoding) | Any vocabulary lookup or reverse search |
+| [references/grammar-standard.md](references/grammar-standard.md) | Emotion Sounds (with pronunciation), self/non-self syntax, pronouns, passive, negation, possession, particles, persistent ES, numbers | Standard or emotionless Hymmnos |
+| [references/grammar-pastalie.md](references/grammar-pastalie.md) | Emotion Verb templates, emotion vowels, `x.` subject definer, noun prefixes, `-eh`/`-aye`/`-za`, functions, hypotheticals, back-reference | Neopact Pastalie (`METHOD_`) |
+| [references/grammar-advanced.md](references/grammar-advanced.md) | Binasphere Chorus encoding/decoding, pact spell lines, special characters, Hymmnos Binary, Carmena Foreluna, Ar Ciela | Binasphere, pact lines, or ancient forms |
+| [references/lexicon.md](references/lexicon.md) | Categorized core vocabulary (Pastalie templates, verbs, nouns, particles, adjectives, song title elements; EN glosses) | Browsing core words by category |
+| [references/examples.md](references/examples.md) | 70+ annotated real-song sentences with word-by-word glosses | Checking real lyric patterns |
+| [references/culture.md](references/culture.md) | Dialects, history timeline, song types, servers, writing system, wave science, lore | Background and worldbuilding questions |

@@ -1,53 +1,17 @@
 # Hymmnos Lexicon (Core)
 
 > Word class abbreviations: E.s.=Emotion Sound, E.v.=Emotion Verb, Com.=Server command, v.=verb, n.=noun, adj.=adjective, adv.=adverb, conj.=conjunction, prep./pre.=preposition, pro.=pronoun, part.=particle
-> For the complete 800+ word lexicon, see [lexicon-full.json](lexicon-full.json) — read and search it for less common words.
+> For the full 1,335-entry trilingual lexicon (EN/CN/JA + pronunciation), run `python3 scripts/lookup.py` against [lexicon-full.json](lexicon-full.json) instead of reading the 408 KB JSON directly.
+> Emotion Sounds, Pronouns, and Numbers are maintained authoritatively in [grammar-standard.md](grammar-standard.md) to avoid drift.
 
-## Emotion Sounds
+## Contents
 
-### First Word (Intensity)
-
-| Word | Meaning |
-|------|---------|
-| Rrha | trance-like, consumed with |
-| Was | very intensely |
-| Wee | fairly, quite |
-| Fou | a little, somewhat |
-| Ma | level-headed, calm (default) |
-| Nn | apathetic, reluctant |
-
-### Second Word (Emotion Type)
-
-| Word | Meaning | Dialect |
-|------|---------|---------|
-| i | impatient, irritated | Central |
-| yea | happy | Central |
-| waa | happy | Ancient Metafalss |
-| paks | nervous, excited | Central |
-| num | nil, nothing (default) | Central |
-| ki | focused, concentrating | Central |
-| wol | fervorous, impassioned | Central |
-| apea | immersed in happiness | Kurt Ciel |
-| au | sad | Alpha (Eolia) |
-| granme | wanting to protect, brave | Central |
-| touwaka | hopeful, wishing | Central |
-| quel | eager, desperate | Central |
-| yant | fearful, panicked | Ancient Metafalss |
-| guwo | angry, resentful | Central |
-| jyel | lonely | Central |
-| zweie | determined, sincere | Central |
-| nyasri | sad, downhearted | Ancient Metafalss |
-
-### Third Word (Desirability)
-
-| Word | Meaning |
-|------|---------|
-| ga | want this to stop |
-| ra | want this to continue (default) |
-| erra | want this to last forever |
-| wa | accept things as they are |
-| gaya | never want to return to before |
-| gagis | indifferent (Metafalss) |
+- [Emotion Verbs (Pastalie Templates)](#emotion-verbs-pastalie-templates)
+- [Core Verbs (A-Z)](#core-verbs-a-z)
+- [Core Nouns (A-Z)](#core-nouns-a-z)
+- [Conjunctions, Particles, Prepositions](#conjunctions-particles-prepositions)
+- [Adjectives and Adverbs](#adjectives-and-adverbs)
+- [Song Title Elements](#song-title-elements)
 
 ## Emotion Verbs (Pastalie Templates)
 
@@ -87,23 +51,6 @@
 | l.n.c.a. | ルンカ (lunka) | connect, tie together |
 | t.n.m.n. | トンムン (tonmun) | plant, scatter seeds |
 
-## Pronouns
-
-| Who | Object | Subject |
-|-----|--------|---------|
-| I/me | mea | mea |
-| we/us | mean | merra |
-| you (sg) | yor | yorr |
-| you (pl) | yora | yorra |
-| he | hes | herr |
-| they (masc) | hers | herra |
-| she | has | harr |
-| they (fem) | hars | harra |
-| this | her | - |
-| that | sor | sorr |
-| that (far) | - | ther |
-| oneself | noes | - |
-
 ## Core Verbs (A-Z)
 
 | Hymmnos | Meaning (EN) | Dialect |
@@ -123,7 +70,6 @@
 | eta | eat | Central |
 | exec | execute | Central |
 | famfa | flap wings | Central |
-| faura | (n.) small bird | Ancient Metafalss |
 | ferda | dwell | Ancient Metafalss |
 | fhauri | shine, shimmer | - |
 | flare | float | Central |
@@ -228,7 +174,6 @@
 | shen | light | Central |
 | sheak | sun | Kurt Ciel |
 | soare | prayer | - |
-| sonwe | (v.) sing | Ancient Metafalss |
 | sphaela | world | Pastalie |
 | sphilar | mind, spirit | Ancient Metafalss |
 | syana | love, feelings | - |
@@ -337,25 +282,6 @@
 | wefa | warm, mild |
 | yeharr | happy, blissful |
 
-## Numbers
-
-| Hymmnos | Value |
-|---------|-------|
-| nel | 0 |
-| nnoi | 1 |
-| zi | 2 |
-| dri | 3 |
-| fef | 4 |
-| vira | 5 |
-| ixa | 6 |
-| hept | 7 |
-| octa | 8 |
-| nei | 9 |
-| dec | 10 |
-| hec | 100 |
-| kic | 1000 |
-| mic | 10000 |
-
 ## Song Title Elements
 
 | Element | Meaning |
@@ -363,7 +289,7 @@
 | EXEC | Standard Hymmnos prefix |
 | METHOD | Pastalie Hymmnos prefix |
 | over. | Execute rear type as front type |
-| with. | Rear type配合 front type |
+| with. | Rear type combined with front type |
 | HYMME | Hymmnos Word category |
 | FLIP | Uses Flipsphere mechanism |
 | FYUSION | Hymmnos fusion variant |

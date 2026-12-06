@@ -121,6 +121,10 @@ Rrha cyuie gaya na ieeya crushue anw dornpica, rhaplanca
 | they (masc) | hers | herra |
 | she | has | harr |
 | they (fem) | hars | harra |
+| this | her | - |
+| that | sor | sorr |
+| that (far) | - | ther |
+| oneself | noes | - |
 
 Use subject form before `rre` or as subject; object form as object or after `anw`.
 
